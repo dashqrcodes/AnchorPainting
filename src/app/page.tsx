@@ -7,7 +7,6 @@ import { HeroRotator } from "@/components/HeroRotator";
 
 const SLIDES = [
   { src: "/team/sanding-wall.webp", alt: "Sanding patched drywall smooth before paint", caption: "Every patch sanded smooth before a drop of paint." },
-  { src: "/team/detail-prep.webp", alt: "Careful prep around an outlet", caption: "The details most painters skip." },
   { src: "/team/surface-prep.webp", alt: "Feathering drywall compound", caption: "Prep is the difference you can see." },
 ];
 
