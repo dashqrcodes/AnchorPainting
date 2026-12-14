@@ -63,9 +63,9 @@ export default function Home() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/team/sanding-wall.webp" width={1050} height={1400} fetchPriority="high"
-            alt="Anchor Painting sanding a wall smooth before painting"
-            className="mx-auto w-full max-w-sm rounded-3xl object-cover shadow-2xl ring-4 ring-white/10 md:max-w-none"
+            src="/team/owner.webp" width={1400} height={1050} fetchPriority="high"
+            alt="Chavo, owner of Anchor Painting"
+            className="mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl object-cover object-[50%_35%] shadow-2xl ring-4 ring-white/10 md:max-w-none"
           />
         </div>
       </section>
