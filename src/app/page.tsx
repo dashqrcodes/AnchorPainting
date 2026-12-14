@@ -7,7 +7,6 @@ import { HeroRotator } from "@/components/HeroRotator";
 
 const SLIDES = [
   { src: "/team/sanding-wall.webp", alt: "Sanding patched drywall smooth before paint", caption: "Every patch sanded smooth before a drop of paint." },
-  { src: "/team/stair-rail-refinish.webp", alt: "Refinishing a wood stair rail", caption: "Woodwork, rails, and trim — refinished by hand." },
   { src: "/team/detail-prep.webp", alt: "Careful prep around an outlet", caption: "The details most painters skip." },
   { src: "/team/surface-prep.webp", alt: "Feathering drywall compound", caption: "Prep is the difference you can see." },
 ];
@@ -16,6 +15,7 @@ const BA = [
   ["exterior", "Two-story apartment complex"],
   ["beach", "Two-story beach house"],
   ["interior", "Interior drywall repair and repaint"],
+  ["stairs", "Stair rail refinish"],
 ].flatMap(([k, t]) => [
   { src: `/concept/${k}-before.webp`, alt: `Before: ${t}`, caption: `${t} · before (AI concept)`, badge: "BEFORE" },
   { src: `/concept/${k}-after.webp`, alt: `After: ${t}`, caption: `${t} · after (AI concept)`, badge: "AFTER" },
