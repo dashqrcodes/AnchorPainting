@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { postJSON } from "@/lib/visitor";
-import { SITE, telHref } from "@/lib/site";
 
 const CHOICES = [
   ["interior", "Interior"],
@@ -45,10 +44,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
     return (
       <div role="status" className="border-y border-hairline py-6">
         <p className="headline text-[26px]">Got it — Chavo will call you.</p>
-        <p className="mt-1 text-[17px] text-ink-2">Usually within 1 business day. Need it sooner?</p>
-        <a href={telHref} className="mt-4 flex min-h-14 items-center justify-center rounded-[14px] bg-navy text-[19px] font-bold text-white">
-          Call {SITE.phoneDisplay}
-        </a>
+        <p className="mt-1 text-[17px] text-ink-2">Usually within 1 business day.</p>
       </div>
     );
   }
