@@ -1,6 +1,7 @@
 import { SITE } from "@/lib/site";
 import { BookingForm } from "@/components/BookingForm";
 import { HeroRotator } from "@/components/HeroRotator";
+import { BeforeAfterCycle } from "@/components/BeforeAfterCycle";
 
 const SLIDES = [
   { src: "/team/sanding-wall.webp", alt: "Sanding patched drywall smooth before paint", caption: "Every patch sanded smooth before a drop of paint." },
@@ -40,6 +41,23 @@ export default function Home() {
         <Ticker words={TICKER_B} className="drift-b" color="#c2b5aa" />
       </div>
 
+
+
+      <section className="pt-2">
+        <h2 className="headline px-4 pb-1 text-[26px]">Before &amp; after</h2>
+        <p className="px-4 pb-4 text-[15px] text-ink-2">Interior and exterior — see the difference.</p>
+        <div className="grid gap-6">
+          {[
+            ["interior", "Interior · drywall repair and repaint"],
+            ["exterior", "Exterior · two-story apartment complex"],
+          ].map(([k, t]) => (
+            <figure key={k}>
+              <BeforeAfterCycle before={`/concept/${k}-before.webp`} after={`/concept/${k}-after.webp`} alt={t} aspect="4 / 5" interval={2500} note="AI concept" />
+              <figcaption className="px-4 pt-2 font-serif text-[19px] text-ink-2">{t}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <section className="px-4 pt-10">
         <h2 className="headline text-[26px]">How it works</h2>
