@@ -2,16 +2,10 @@
 import { useState } from "react";
 import { postJSON } from "@/lib/visitor";
 
-const CHOICES = [
-  ["interior", "Interior"],
-  ["exterior", "Exterior"],
-  ["commercial", "Commercial"],
-  ["cabinets", "Cabinets"],
-] as const;
 
 /** Two-step quick estimate (dashmemories "one pill input" pattern): tap a service, type a phone, done. */
 export function BookingForm({ defaultService }: { defaultService?: string }) {
-  const [service, setService] = useState<string | null>(defaultService ?? null);
+  const service = defaultService ?? null;
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [err, setErr] = useState("");
@@ -51,26 +45,8 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
 
   return (
     <form onSubmit={submit} className="grid gap-4">
-      <fieldset>
-        <legend className="pb-3 text-[19px]">What can we paint for you?</legend>
-        <div className="flex flex-wrap gap-2">
-          {CHOICES.map(([v, label]) => (
-            <button
-              key={v}
-              type="button"
-              aria-pressed={service === v}
-              onClick={() => setService(v)}
-              className={`inline-flex min-h-11 items-center rounded-full border px-[18px] text-[16px] font-medium ${
-                service === v ? "border-navy bg-navy text-white" : "border-[#d6d3cc] bg-surface text-ink"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </fieldset>
 
-      <div className={service ? "" : "pointer-events-none opacity-40"} aria-hidden={!service}>
+      <div>
         <label htmlFor="est-phone" className="block pb-3 text-[19px]">Your phone number</label>
         <div className="flex min-h-14 items-center gap-1 rounded-[28px] border border-[#d2d2d7] bg-field py-[5px] pr-[5px] pl-4 focus-within:border-ink">
           <input
@@ -81,7 +57,6 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
             placeholder="(310) 555-0123"
             value={phone}
             onChange={(e) => setPhone(format(e.target.value))}
-            disabled={!service}
             className="min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-ink-2/60"
           />
           <button

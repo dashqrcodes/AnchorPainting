@@ -66,12 +66,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-on-light.webp" alt="" width={720} height={237} className="mx-auto mb-3 h-8 w-auto opacity-80" />
             <p>Serving the {SITE.area} · {SITE.phoneDisplay}</p>
-            <nav className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2">
-              {(Object.keys(SERVICES) as (keyof typeof SERVICES)[]).map((k) => (
-                <Link key={k} href={`/services/${k}`} className="hover:text-ink">{SERVICES[k].title}</Link>
-              ))}
-              <Link href="/#estimate" className="hover:text-ink">Free estimate</Link>
-            </nav>
             <p className="mt-3">© {SITE.name}</p>
           </footer>
         </div>

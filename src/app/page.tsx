@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { listProjects } from "@/lib/projects";
+import { photoUrl } from "@/lib/photos";
 import { SITE } from "@/lib/site";
 import { BookingForm } from "@/components/BookingForm";
 import { HeroRotator } from "@/components/HeroRotator";
@@ -18,6 +21,16 @@ const BA = [
   { src: `/concept/${k}-after.webp`, alt: `After: ${t}`, caption: `${t} · after (AI concept)`, badge: "AFTER" },
 ]);
 
+/** Chavo's real uploaded jobs lead the slideshow; AI concepts and team photos follow. */
+async function Viewer() {
+  const projects = await listProjects().catch(() => []);
+  const real = projects.flatMap((p) => [
+    ...(p.before_path ? [{ src: photoUrl(p.before_path)!, alt: `Before: ${p.title}`, caption: `${p.title} · before`, badge: "BEFORE" }] : []),
+    { src: photoUrl(p.after_path)!, alt: `After: ${p.title}`, caption: `${p.title} · after`, badge: "AFTER" },
+  ]);
+  return <HeroRotator slides={[...real, ...BA, ...SLIDES]} interval={2500} firstHold={2500} />;
+}
+
 const TICKER_A = ["Living rooms", "Kitchens", "Cabinets", "Accent walls", "Ceilings", "Trim & doors", "Bedrooms", "Stair rails"];
 const TICKER_B = ["Stucco", "Siding", "Fences", "Decks", "Garage doors", "Storefronts", "Offices", "Apartments"];
 
@@ -37,7 +50,9 @@ export default function Home() {
   return (
     <>
       <section className="pb-6">
-        <HeroRotator slides={[...BA, ...SLIDES]} interval={2500} firstHold={2500} />
+        <Suspense fallback={<HeroRotator slides={[...BA, ...SLIDES]} interval={2500} firstHold={2500} />}>
+          <Viewer />
+        </Suspense>
       </section>
 
 
