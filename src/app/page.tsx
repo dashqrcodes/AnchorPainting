@@ -28,6 +28,22 @@ function Ticker({ words, className, color }: { words: string[]; className: strin
 export default function Home() {
   return (
     <>
+      <section className="pt-1 pb-6">
+        <h2 className="headline px-4 pb-1 text-[26px]">Before &amp; after</h2>
+        <p className="px-4 pb-4 text-[15px] text-ink-2">Interior and exterior — see the difference.</p>
+        <div className="grid gap-6">
+          {[
+            ["exterior", "Exterior · two-story apartment complex"],
+            ["interior", "Interior · drywall repair and repaint"],
+          ].map(([k, t]) => (
+            <figure key={k}>
+              <BeforeAfterCycle before={`/concept/${k}-before.webp`} after={`/concept/${k}-after.webp`} alt={t} aspect="4 / 5" interval={2500} note="AI concept" priority={k === "exterior"} />
+              <figcaption className="px-4 pt-2 font-serif text-[19px] text-ink-2">{t}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <HeroRotator slides={SLIDES} />
 
       <h1 className="headline px-4 pt-1 pb-2 text-[32px]">Color your world right.</h1>
@@ -43,21 +59,6 @@ export default function Home() {
 
 
 
-      <section className="pt-2">
-        <h2 className="headline px-4 pb-1 text-[26px]">Before &amp; after</h2>
-        <p className="px-4 pb-4 text-[15px] text-ink-2">Interior and exterior — see the difference.</p>
-        <div className="grid gap-6">
-          {[
-            ["interior", "Interior · drywall repair and repaint"],
-            ["exterior", "Exterior · two-story apartment complex"],
-          ].map(([k, t]) => (
-            <figure key={k}>
-              <BeforeAfterCycle before={`/concept/${k}-before.webp`} after={`/concept/${k}-after.webp`} alt={t} aspect="4 / 5" interval={2500} note="AI concept" />
-              <figcaption className="px-4 pt-2 font-serif text-[19px] text-ink-2">{t}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
 
       <section className="px-4 pt-10">
         <h2 className="headline text-[26px]">How it works</h2>
