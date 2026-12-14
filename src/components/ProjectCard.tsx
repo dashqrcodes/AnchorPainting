@@ -2,12 +2,17 @@ import Link from "next/link";
 import type { Project } from "@/lib/db";
 import { photoUrl } from "@/lib/photos";
 import { BeforeAfter } from "./BeforeAfter";
+import { BeforeAfterCycle } from "./BeforeAfterCycle";
 import { LikeButton, ShareButton } from "./Engage";
 
 export function ProjectCard({ p, priority = false }: { p: Project; priority?: boolean }) {
   return (
     <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
-      <BeforeAfter before={photoUrl(p.before_path)} after={photoUrl(p.after_path)!} alt={p.title} priority={priority} />
+      {p.before_path ? (
+        <BeforeAfterCycle before={photoUrl(p.before_path)!} after={photoUrl(p.after_path)!} alt={p.title} priority={priority} />
+      ) : (
+        <BeforeAfter before={null} after={photoUrl(p.after_path)!} alt={p.title} priority={priority} />
+      )}
       <div className="p-3">
         <Link href={`/work/${p.slug}`} className="block">
           <h3 className="font-semibold hover:underline">{p.title}</h3>
