@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { listProjects } from "@/lib/projects";
 import { photoUrl } from "@/lib/photos";
 import { SITE } from "@/lib/site";
-import { BookingForm } from "@/components/BookingForm";
+import { AiPreview } from "@/components/AiPreview";
 import { HeroRotator } from "@/components/HeroRotator";
 
 const SLIDES = [
@@ -97,12 +97,7 @@ export default function Home() {
         <p className="mt-6 font-serif text-[22px] leading-snug">&ldquo;We don&apos;t just paint walls — we take pride in every brushstroke.&rdquo;</p>
       </section>
 
-      <section id="estimate" className="scroll-mt-4 px-4 pt-10">
-        <h2 className="headline text-[26px]">Book a free estimate</h2>
-        <div className="pb-2" />
-        <BookingForm />
-
-      </section>
+      <AiPreview />
     </>
   );
 }
