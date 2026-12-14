@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { SITE, SERVICES, smsHref, telHref, type ServiceKey } from "@/lib/site";
+import { SITE, SERVICES, smsHref, type ServiceKey } from "@/lib/site";
 import { listProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { BookingForm } from "@/components/BookingForm";
@@ -110,7 +110,7 @@ export default function Home() {
 
       <section id="estimate" className="scroll-mt-4 px-4 pt-10">
         <h2 className="headline text-[26px]">Book a free estimate</h2>
-        <p className="pb-4 text-[15px] text-ink-2">Pick a day. We&apos;ll call to confirm — no obligation. Or call <a href={telHref} className="font-semibold text-ink underline">{SITE.phoneDisplay}</a>.</p>
+        <div className="pb-2" />
         <BookingForm />
       </section>
     </>
