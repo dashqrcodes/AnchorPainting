@@ -24,7 +24,7 @@ export function BeforeAfterCycle({
   const img = "absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out motion-reduce:duration-200";
   return (
     <div
-      className="relative overflow-hidden rounded-xl bg-navy/10"
+      className="relative overflow-hidden bg-surface"
       style={{ aspectRatio: aspect }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -35,7 +35,7 @@ export function BeforeAfterCycle({
       <img src={after} alt={`After: ${alt}`} className={`${img} ${showAfter ? "opacity-100" : "opacity-0"}`} loading={priority ? "eager" : "lazy"} decoding="async" aria-hidden={!showAfter} />
 
       <span
-        className={`absolute left-2 top-2 rounded px-2 py-0.5 text-xs font-bold tracking-wide transition-colors ${showAfter ? "bg-paint text-navy" : "bg-black/65 text-white"}`}
+        className={`absolute left-2 top-2 rounded px-2 py-0.5 text-xs font-bold tracking-wide transition-colors ${showAfter ? "bg-brush text-white" : "bg-black/65 text-white"}`}
         aria-live="polite"
       >
         {showAfter ? "AFTER" : "BEFORE"}

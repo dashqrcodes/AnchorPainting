@@ -47,7 +47,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
       <div className="mt-6 rounded-2xl bg-navy p-5 text-white">
         <p className="text-lg font-semibold">Want results like this?</p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-          <a href={telHref} className="flex min-h-12 items-center justify-center rounded-xl bg-paint px-5 font-bold text-navy">Call {SITE.phoneDisplay}</a>
+          <a href={telHref} className="flex min-h-12 items-center justify-center rounded-xl bg-brush px-5 font-bold text-white">Call {SITE.phoneDisplay}</a>
           <Link href="/#estimate" className="flex min-h-12 items-center justify-center rounded-xl border border-white/40 px-5 font-semibold">Free estimate</Link>
         </div>
       </div>

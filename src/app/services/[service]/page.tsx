@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[serv
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h1 className="text-4xl font-extrabold">{s.title} in Los Angeles</h1>
           <p className="mt-3 max-w-2xl text-lg text-white/85">{s.blurb}</p>
-          <a href={telHref} className="mt-6 inline-flex min-h-14 items-center rounded-xl bg-paint px-6 text-lg font-bold text-navy">📞 Call {SITE.phoneDisplay}</a>
+          <a href={telHref} className="mt-6 inline-flex min-h-14 items-center rounded-xl bg-brush px-6 text-lg font-bold text-white">📞 Call {SITE.phoneDisplay}</a>
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-4 py-12">

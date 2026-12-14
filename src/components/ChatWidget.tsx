@@ -71,12 +71,12 @@ export function ChatWidget() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="fixed right-4 bottom-20 z-50 flex h-14 items-center gap-2 rounded-full bg-navy px-5 font-semibold text-white shadow-xl md:bottom-6"
+        className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom)+92px)] z-40 flex h-12 items-center gap-2 rounded-full border border-hairline bg-field px-4 text-[15px] font-semibold text-ink min-[520px]:right-[calc(50%-224px)]"
       >
-        {open ? "✕ Close" : "💬 Chat with us"}
+        {open ? "Close" : "Chat with Chavo"}
       </button>
       {open && (
-        <div role="dialog" aria-label="Chat with Anchor Painting" className="fixed right-4 bottom-36 z-50 flex max-h-[70dvh] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl md:bottom-24">
+        <div role="dialog" aria-label="Chat with Anchor Painting" className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom)+152px)] z-40 flex max-h-[60dvh] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] border border-hairline bg-field min-[520px]:right-[calc(50%-224px)]">
           <div className="bg-navy px-4 py-3 text-white">
             <p className="font-semibold">Anchor Painting</p>
             <p className="text-xs text-white/75">We usually reply within 1 business day. In a hurry? <a href={telHref} className="underline">Call {SITE.phoneDisplay}</a></p>
@@ -100,7 +100,7 @@ export function ChatWidget() {
             )}
             <div className="flex gap-2">
               <input value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder="Type a message…" aria-label="Message" className="min-h-11 flex-1 rounded-lg border border-black/15 px-3" />
-              <button disabled={busy} className="min-h-11 rounded-lg bg-paint px-4 font-semibold text-navy disabled:opacity-60">Send</button>
+              <button disabled={busy} className="min-h-11 rounded-full bg-navy px-4 font-semibold text-white disabled:opacity-60">Send</button>
             </div>
             {err && <p role="alert" className="text-xs text-red-700">{err}</p>}
           </form>

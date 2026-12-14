@@ -7,15 +7,15 @@ import { LikeButton, ShareButton } from "./Engage";
 
 export function ProjectCard({ p, priority = false }: { p: Project; priority?: boolean }) {
   return (
-    <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
+    <article className="bg-canvas">
       {p.before_path ? (
         <BeforeAfterCycle before={photoUrl(p.before_path)!} after={photoUrl(p.after_path)!} alt={p.title} priority={priority} />
       ) : (
         <BeforeAfter before={null} after={photoUrl(p.after_path)!} alt={p.title} priority={priority} />
       )}
-      <div className="p-3">
+      <div className="px-4 pt-3">
         <Link href={`/work/${p.slug}`} className="block">
-          <h3 className="font-semibold hover:underline">{p.title}</h3>
+          <h3 className="font-serif text-[22px] leading-tight hover:underline">{p.title}</h3>
           <p className="text-sm text-black/60 capitalize">{[p.service, p.city].filter(Boolean).join(" · ")}</p>
         </Link>
         <div className="mt-1 -ml-3 flex items-center">
