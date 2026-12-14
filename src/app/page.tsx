@@ -45,7 +45,6 @@ export default function Home() {
         <h2 className="headline text-[26px]">How it works</h2>
         <ol className="mt-3 divide-y divide-hairline border-y border-hairline">
           {[
-            ["Book your free estimate", "Chavo calls you within 1 business day."],
             ["Free estimate", "We see the job and give you a clear price."],
             ["We paint", "Prep, protect, paint, clean up — on schedule."],
             ["You love it", "Final walkthrough together. Satisfaction guaranteed."],
