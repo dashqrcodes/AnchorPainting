@@ -55,10 +55,7 @@ export default function Home() {
       </section>
 
 
-      <h1 className="headline px-4 pt-1 pb-2 text-[32px]">Color your world right.</h1>
-      <p className="px-4 text-[19px] leading-[1.4] text-ink-2">
-        Interior, exterior, and commercial painting across Greater Los Angeles. Licensed &amp; insured. Free estimates.
-      </p>
+      <AiPreview />
 
 
       <div className="pt-6 pb-8" aria-hidden>
@@ -97,7 +94,6 @@ export default function Home() {
         <p className="mt-6 font-serif text-[22px] leading-snug">&ldquo;We don&apos;t just paint walls — we take pride in every brushstroke.&rdquo;</p>
       </section>
 
-      <AiPreview />
     </>
   );
 }

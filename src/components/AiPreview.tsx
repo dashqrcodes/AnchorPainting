@@ -44,8 +44,8 @@ export function AiPreview() {
   }
 
   return (
-    <section className="px-4 pt-10">
-      <h2 className="headline text-[26px]">See your before &amp; after with AI</h2>
+    <section className="px-4 pt-1">
+      <h1 className="headline text-[32px]">See your before &amp; after with AI</h1>
       <p className="pt-1 pb-4 text-[17px] text-ink-2">Upload a photo and we&apos;ll show you how it looks after — plus an instant ballpark price.</p>
 
       {after && before ? (
