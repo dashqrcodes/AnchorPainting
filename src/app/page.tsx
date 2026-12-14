@@ -14,8 +14,8 @@ const BA = [
   ["beach", "Two-story beach house"],
   ["interior", "Interior drywall repair and repaint"],
 ].flatMap(([k, t]) => [
-  { src: `/concept/${k}-before.webp`, alt: `Before: ${t}`, caption: `${t} · before`, badge: "BEFORE" },
-  { src: `/concept/${k}-after.webp`, alt: `After: ${t}`, caption: `${t} · after`, badge: "AFTER" },
+  { src: `/concept/${k}-before.webp`, alt: `Before: ${t}`, caption: `${t} · before (AI concept)`, badge: "BEFORE" },
+  { src: `/concept/${k}-after.webp`, alt: `After: ${t}`, caption: `${t} · after (AI concept)`, badge: "AFTER" },
 ]);
 
 const TICKER_A = ["Living rooms", "Kitchens", "Cabinets", "Accent walls", "Ceilings", "Trim & doors", "Bedrooms", "Stair rails"];
@@ -37,10 +37,9 @@ export default function Home() {
   return (
     <>
       <section className="pb-6">
-        <HeroRotator slides={BA} interval={2500} firstHold={2500} note="AI concept" />
+        <HeroRotator slides={[...BA, ...SLIDES]} interval={2500} firstHold={2500} />
       </section>
 
-      <HeroRotator slides={SLIDES} priority={false} />
 
       <h1 className="headline px-4 pt-1 pb-2 text-[32px]">Color your world right.</h1>
       <p className="px-4 text-[19px] leading-[1.4] text-ink-2">
