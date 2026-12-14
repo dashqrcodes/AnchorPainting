@@ -34,6 +34,7 @@ export default function Home() {
         <div className="grid gap-6">
           {[
             ["exterior", "Exterior · two-story apartment complex"],
+            ["beach", "Exterior · two-story beach house"],
             ["interior", "Interior · drywall repair and repaint"],
           ].map(([k, t]) => (
             <figure key={k}>
