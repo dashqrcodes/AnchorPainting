@@ -9,19 +9,24 @@ export function HeroRotator({ slides, interval = 3000, firstHold = 5000, note, p
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
-  const loaded = useRef<Set<number>>(new Set([0]));
+  const imgs = useRef<(HTMLImageElement | null)[]>([]);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => {
       const next = (i + 1) % slides.length;
-      if (document.visibilityState !== "visible" || !loaded.current.has(next)) return setI((x) => x); // retry next tick
+      const img = imgs.current[next];
+      if (document.visibilityState !== "visible" || !(img?.complete && img.naturalWidth)) {
+        img?.setAttribute("loading", "eager"); // make sure it is fetching
+        return setTick((t) => t + 1); // retry shortly
+      }
       setPrev(i);
       setI(next);
     }, i === 0 && prev === null ? firstHold : interval);
     return () => clearTimeout(t);
-  }, [i, prev, paused, slides.length, interval, firstHold]);
+  }, [i, prev, paused, slides.length, interval, firstHold, tick]);
 
   return (
     <div>
@@ -35,7 +40,7 @@ export function HeroRotator({ slides, interval = 3000, firstHold = 5000, note, p
             fetchPriority={n === 0 && priority ? "high" : "auto"}
             loading={n < 2 ? "eager" : "lazy"}
             decoding="async"
-            onLoad={() => loaded.current.add(n)}
+            ref={(el) => { imgs.current[n] = el; }}
             aria-hidden={n !== i}
             className={`absolute inset-0 h-full w-full object-cover ${
               n === i ? "z-[2] opacity-100 transition-opacity duration-700 ease-in-out" : n === prev ? "z-[1] opacity-100" : "z-0 opacity-0"
