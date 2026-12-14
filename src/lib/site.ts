@@ -35,3 +35,12 @@ export const SERVICES: Record<ServiceKey, { title: string; blurb: string; items:
 
 export const telHref = `tel:${SITE.phoneE164}`;
 export const smsHref = `sms:${SITE.phoneE164}`;
+
+/** Ballpark pricing for the AI quote (USD per sq ft of floor area). Sources: Angi LA interior $3–6/sq ft;
+ *  FacadeColorizer LA stucco exterior $3.50–7/sq ft (2026). Chavo should replace with his own rates. */
+export const PRICING = {
+  interior: { low: 3, high: 6 },
+  exterior: { low: 3.5, high: 7 },
+  condition: { good: 1, fair: 1.1, poor: 1.25 } as Record<string, number>,
+  minimum: 450,
+};

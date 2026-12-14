@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { BeforeAfterCycle } from "@/components/BeforeAfterCycle";
+import type { Quote } from "@/lib/quote";
 
 const STEPS = ["Reading your photo…", "Prepping the walls…", "Painting…", "Final touches…"];
 
@@ -20,6 +21,7 @@ export function AiPreview() {
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
   const [err, setErr] = useState("");
+  const [quote, setQuote] = useState<Quote | null>(null);
 
   useEffect(() => {
     if (!busy) return;
@@ -28,7 +30,7 @@ export function AiPreview() {
   }, [busy]);
 
   async function go(file: File) {
-    setErr(""); setAfter(null); setStep(0); setBusy(true);
+    setErr(""); setAfter(null); setQuote(null); setStep(0); setBusy(true);
     try {
       const blob = await shrink(file);
       setBefore(URL.createObjectURL(blob));
@@ -37,17 +39,26 @@ export function AiPreview() {
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again.");
       setAfter(j.image);
+      setQuote(j.quote ?? null);
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   }
 
   return (
     <section className="px-4 pt-10">
       <h2 className="headline text-[26px]">See your before &amp; after with AI</h2>
-      <p className="pt-1 pb-4 text-[17px] text-ink-2">Upload a photo and we&apos;ll show you how it looks after.</p>
+      <p className="pt-1 pb-4 text-[17px] text-ink-2">Upload a photo and we&apos;ll show you how it looks after — plus an instant ballpark price.</p>
 
       {after && before ? (
         <div className="-mx-4">
           <BeforeAfterCycle before={before} after={after} alt="Your space" aspect="4 / 5" interval={2500} note="AI preview · actual results vary" />
+          {quote && (
+            <div className="mx-4 mt-4 border-y border-hairline py-4">
+              <p className="text-[15px] text-ink-2">Instant ballpark estimate</p>
+              <p className="headline text-[32px]">${quote.low.toLocaleString()} – ${quote.high.toLocaleString()}</p>
+              <p className="pt-1 text-[15px] text-ink-2">{quote.summary} · {quote.kind} · ~{quote.area_sqft.toLocaleString()} sq ft · {quote.condition} condition</p>
+              <p className="pt-2 text-[13px] text-ink-2">AI estimate from one photo, based on typical Los Angeles rates. Your exact price comes from Chavo&apos;s free estimate.</p>
+            </div>
+          )}
         </div>
       ) : before ? (
         <div className="relative -mx-4 aspect-[4/5] overflow-hidden bg-surface">

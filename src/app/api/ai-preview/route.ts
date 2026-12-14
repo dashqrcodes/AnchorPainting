@@ -1,4 +1,5 @@
 import { ok } from "@/lib/api";
+import { quoteFromPhoto } from "@/lib/quote";
 
 // Visitor "see it painted" preview. Calls OpenAI image edit; the photo is not stored.
 // Cost guard: per-IP and per-instance daily caps (best-effort; fine for the proposal mockup).
@@ -35,6 +36,7 @@ export async function POST(req: Request) {
   f.append("size", "auto");
   f.append("quality", "medium");
   f.append("image", file, `photo.${file.type.split("/")[1]}`);
+  const quoteP = file.arrayBuffer().then((b) => quoteFromPhoto(key, Buffer.from(b).toString("base64")));
   try {
     const r = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: f });
     const j = await r.json();
@@ -43,7 +45,7 @@ export async function POST(req: Request) {
       perIp.set(ip, { n: used, day }); global.n--;
       return ok({ error: "We couldn't create a preview for that photo. Try another one." }, 502);
     }
-    return ok({ image: `data:image/png;base64,${j.data[0].b64_json}` });
+    return ok({ image: `data:image/png;base64,${j.data[0].b64_json}`, quote: await quoteP });
   } catch (e) {
     console.error("ai-preview", e);
     perIp.set(ip, { n: used, day }); global.n--;
