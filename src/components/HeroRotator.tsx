@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Slide = { src: string; alt: string; caption: string };
+type Slide = { src: string; alt: string; caption: string; badge?: string };
 
 /** Edge-to-edge 4:5 crossfade (dashmemories hub pattern): first slide holds 5s, then 3s each.
  *  Advances only after the next image has loaded; pauses when hidden; no rotation under reduced motion. */
-export function HeroRotator({ slides }: { slides: Slide[] }) {
+export function HeroRotator({ slides, interval = 3000, firstHold = 5000, note, priority = true }: { slides: Slide[]; interval?: number; firstHold?: number; note?: string; priority?: boolean }) {
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -19,9 +19,9 @@ export function HeroRotator({ slides }: { slides: Slide[] }) {
       if (document.visibilityState !== "visible" || !loaded.current.has(next)) return setI((x) => x); // retry next tick
       setPrev(i);
       setI(next);
-    }, i === 0 && prev === null ? 5000 : 3000);
+    }, i === 0 && prev === null ? firstHold : interval);
     return () => clearTimeout(t);
-  }, [i, prev, paused, slides.length]);
+  }, [i, prev, paused, slides.length, interval, firstHold]);
 
   return (
     <div>
@@ -32,8 +32,8 @@ export function HeroRotator({ slides }: { slides: Slide[] }) {
             key={s.src}
             src={s.src}
             alt={s.alt}
-            fetchPriority={n === 0 ? "high" : "auto"}
-            loading={n === 0 ? "eager" : "lazy"}
+            fetchPriority={n === 0 && priority ? "high" : "auto"}
+            loading={n < 2 ? "eager" : "lazy"}
             decoding="async"
             onLoad={() => loaded.current.add(n)}
             aria-hidden={n !== i}
@@ -42,6 +42,12 @@ export function HeroRotator({ slides }: { slides: Slide[] }) {
             }`}
           />
         ))}
+        {slides[i]?.badge && (
+          <span className={`absolute left-3 top-3 z-10 rounded px-2 py-0.5 text-xs font-bold tracking-wide text-white ${slides[i].badge === "AFTER" ? "bg-brush" : "bg-black/65"}`}>
+            {slides[i].badge}
+          </span>
+        )}
+        {note && <span className="absolute bottom-3 left-3 z-10 rounded bg-black/65 px-2 py-0.5 text-[11px] text-white">{note}</span>}
         {slides.length > 1 && (
           <button
             type="button"

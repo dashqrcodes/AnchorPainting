@@ -1,7 +1,6 @@
 import { SITE } from "@/lib/site";
 import { BookingForm } from "@/components/BookingForm";
 import { HeroRotator } from "@/components/HeroRotator";
-import { BeforeAfterCycle } from "@/components/BeforeAfterCycle";
 
 const SLIDES = [
   { src: "/team/sanding-wall.webp", alt: "Sanding patched drywall smooth before paint", caption: "Every patch sanded smooth before a drop of paint." },
@@ -9,6 +8,15 @@ const SLIDES = [
   { src: "/team/detail-prep.webp", alt: "Careful prep around an outlet", caption: "The details most painters skip." },
   { src: "/team/surface-prep.webp", alt: "Feathering drywall compound", caption: "Prep is the difference you can see." },
 ];
+
+const BA = [
+  ["exterior", "Two-story apartment complex"],
+  ["beach", "Two-story beach house"],
+  ["interior", "Interior drywall repair and repaint"],
+].flatMap(([k, t]) => [
+  { src: `/concept/${k}-before.webp`, alt: `Before: ${t}`, caption: `${t} · before`, badge: "BEFORE" },
+  { src: `/concept/${k}-after.webp`, alt: `After: ${t}`, caption: `${t} · after`, badge: "AFTER" },
+]);
 
 const TICKER_A = ["Living rooms", "Kitchens", "Cabinets", "Accent walls", "Ceilings", "Trim & doors", "Bedrooms", "Stair rails"];
 const TICKER_B = ["Stucco", "Siding", "Fences", "Decks", "Garage doors", "Storefronts", "Offices", "Apartments"];
@@ -28,24 +36,11 @@ function Ticker({ words, className, color }: { words: string[]; className: strin
 export default function Home() {
   return (
     <>
-      <section className="pt-1 pb-6">
-        <h2 className="headline px-4 pb-1 text-[26px]">Before &amp; after</h2>
-        <p className="px-4 pb-4 text-[15px] text-ink-2">Interior and exterior — see the difference.</p>
-        <div className="grid gap-6">
-          {[
-            ["exterior", "Exterior · two-story apartment complex"],
-            ["beach", "Exterior · two-story beach house"],
-            ["interior", "Interior · drywall repair and repaint"],
-          ].map(([k, t]) => (
-            <figure key={k}>
-              <BeforeAfterCycle before={`/concept/${k}-before.webp`} after={`/concept/${k}-after.webp`} alt={t} aspect="4 / 5" interval={2500} note="AI concept" priority={k === "exterior"} />
-              <figcaption className="px-4 pt-2 font-serif text-[19px] text-ink-2">{t}</figcaption>
-            </figure>
-          ))}
-        </div>
+      <section className="pb-6">
+        <HeroRotator slides={BA} interval={2500} firstHold={2500} note="AI concept" />
       </section>
 
-      <HeroRotator slides={SLIDES} />
+      <HeroRotator slides={SLIDES} priority={false} />
 
       <h1 className="headline px-4 pt-1 pb-2 text-[32px]">Color your world right.</h1>
       <p className="px-4 text-[19px] leading-[1.4] text-ink-2">
