@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { postJSON } from "@/lib/visitor";
 
@@ -133,7 +133,20 @@ const LEADS = [
   { name: "Oak Terrace HOA", where: "Rialto", job: "Exterior · apartment complex", ai: "$24,000 – $48,000", when: "Mon" },
 ];
 
+type Lead = { name: string; where: string; job: string; ai: string; when: string; phone?: string };
+type Booking = { phone: string; service: string; created_at: string; notes?: string; name: string };
+
 export function Dashboard() {
+  const [real, setReal] = useState<Lead[] | null>(null);
+  useEffect(() => {
+    postJSON<{ bookings: Booking[] }>("/api/admin/inbox", {})
+      .then((d) => setReal(d.bookings.map((b) => ({
+        name: b.name, where: b.phone, phone: b.phone, job: b.service,
+        ai: b.notes?.match(/\$[\d,]+–\$[\d,]+/)?.[0] ?? "—", when: new Date(b.created_at).toLocaleString(),
+      }))))
+      .catch(() => {});
+  }, []);
+  const leads: Lead[] = real ?? LEADS;
   return (
     <div className="grid gap-6 pb-6">
       <div className="px-4 pt-1">
@@ -141,17 +154,17 @@ export function Dashboard() {
         <h1 className="headline text-[32px]">Hi Chavo</h1>
       </div>
       <div className="grid grid-cols-3 gap-2 px-4 text-center">
-        {[["3", "New leads"], ["2", "Jobs posted"], ["41", "AI previews"]].map(([n, l]) => (
+        {[[String(leads.length), "New leads"], ["2", "Jobs posted"], ["41", "AI previews"]].map(([n, l]) => (
           <div key={l} className="rounded-[14px] border border-hairline bg-field py-3"><p className="headline text-[28px]">{n}</p><p className="text-[13px] text-ink-2">{l}</p></div>
         ))}
       </div>
       <section className={card}>
-        <div className="flex items-baseline justify-between"><h2 className="headline text-[26px]">New leads</h2><span className="text-[12px] text-ink-2">sample data</span></div>
+        <div className="flex items-baseline justify-between"><h2 className="headline text-[26px]">New leads</h2><span className="text-[12px] text-ink-2">{real ? "live" : "sample data · log in at /admin for real leads"}</span></div>
         <ul className="mt-2 divide-y divide-hairline">
-          {LEADS.map((l) => (
-            <li key={l.name} className="flex items-center justify-between gap-3 py-3">
+          {leads.map((l, i) => (
+            <li key={i} className="flex items-center justify-between gap-3 py-3">
               <div><p className="font-semibold">{l.name} · <span className="font-normal text-ink-2">{l.where}</span></p><p className="text-[14px] text-ink-2">{l.job} · AI quote {l.ai}</p><p className="text-[12px] text-ink-2">{l.when}</p></div>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy text-white" aria-hidden>📞</span>
+              <a href={l.phone ? `tel:${l.phone}` : undefined} aria-label={`Call ${l.name}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy text-white">📞</a>
             </li>
           ))}
         </ul>

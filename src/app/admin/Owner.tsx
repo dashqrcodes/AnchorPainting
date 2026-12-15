@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { postJSON } from "@/lib/visitor";
 
-type Booking = { id: string; name: string; phone: string; service: string; status: string; created_at: string };
+type Booking = { id: string; name: string; phone: string; service: string; status: string; created_at: string; notes?: string };
 type Inbox = { bookings: Booking[] };
 
 /** Resize to max 1600px and re-encode as WebP in the browser: smaller uploads, and strips EXIF/GPS. */
@@ -42,6 +42,7 @@ export function Owner({ supabaseUrl, anonKey }: { supabaseUrl: string; anonKey: 
                 <div>
                   <a href={`tel:${b.phone}`} className="text-[17px] font-semibold underline">{b.phone}</a>
                   <p className="text-[15px] text-ink-2">{b.service} · {new Date(b.created_at).toLocaleDateString()}</p>
+                  {b.notes && <p className="text-[14px] text-ink-2">{b.notes}</p>}
                 </div>
                 <select
                   value={b.status}

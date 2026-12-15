@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { BeforeAfterCycle } from "@/components/BeforeAfterCycle";
 import type { Quote } from "@/lib/quote";
+import { postJSON } from "@/lib/visitor";
 
 const STEPS = ["Reading your photo…", "Prepping the walls…", "Painting…", "Final touches…"];
 
@@ -57,6 +58,7 @@ export function AiPreview() {
               <p className="headline text-[32px]">${quote.low.toLocaleString()} – ${quote.high.toLocaleString()}</p>
               <p className="pt-1 text-[15px] text-ink-2">{quote.summary} · {quote.kind} · ~{quote.area_sqft.toLocaleString()} sq ft · {quote.condition} condition</p>
               <p className="pt-2 text-[13px] text-ink-2">AI estimate from one photo, based on typical Los Angeles rates. Your exact price comes from Chavo&apos;s free estimate.</p>
+              <LeadBox quote={quote} />
             </div>
           )}
         </div>
@@ -81,5 +83,36 @@ export function AiPreview() {
         {err ? <span className="text-red-700">{err}</span> : "Your photo is only used to make the preview — we don't save it."}
       </p>
     </section>
+  );
+}
+
+function LeadBox({ quote }: { quote: Quote }) {
+  const [phone, setPhone] = useState("");
+  const [state, setState] = useState<"idle" | "busy" | "done">("idle");
+  const [err, setErr] = useState("");
+  const valid = phone.replace(/\D/g, "").length >= 10;
+  if (state === "done") return <p className="headline pt-4 text-[22px]" role="status">Got it — Chavo will call you.</p>;
+  return (
+    <form
+      className="pt-4"
+      onSubmit={async (e) => {
+        e.preventDefault(); if (!valid) return setErr("Enter a 10-digit phone number.");
+        setState("busy"); setErr("");
+        try {
+          await postJSON("/api/book", {
+            name: "AI preview lead", phone, service: quote.kind,
+            notes: `AI quote $${quote.low.toLocaleString()}–$${quote.high.toLocaleString()} · ${quote.summary}`,
+          });
+          setState("done");
+        } catch (x) { setErr((x as Error).message); setState("idle"); }
+      }}
+    >
+      <label htmlFor="lead-phone" className="block pb-2 text-[17px] font-semibold">Want Chavo to call you about this price?</label>
+      <div className="flex min-h-14 items-center gap-1 rounded-[28px] border border-[#d2d2d7] bg-field py-[5px] pr-[5px] pl-4 focus-within:border-ink">
+        <input id="lead-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Your phone number" value={phone} onChange={(e) => setPhone(e.target.value)} className="min-w-0 flex-1 bg-transparent text-[17px] outline-none" />
+        <button type="submit" disabled={!valid || state === "busy"} aria-label="Send" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy text-[20px] text-white disabled:bg-hairline disabled:text-ink-2">{state === "busy" ? "…" : "→"}</button>
+      </div>
+      {err && <p className="pt-2 text-[14px] text-red-700" role="alert">{err}</p>}
+    </form>
   );
 }

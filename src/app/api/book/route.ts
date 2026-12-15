@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { rpc } from "@/lib/db";
 import { body, fail, ok } from "@/lib/api";
+import { notifyOwner } from "@/lib/notify";
 
 const S = z.object({
   name: z.string().trim().min(1, "Add your name").max(80),
@@ -18,6 +19,8 @@ export async function POST(req: Request) {
   try {
     const b = await body(req, S);
     const { website: _hp, ...p } = b;
-    return ok(await rpc("anchor_create_booking", { p }));
+    const r = await rpc("anchor_create_booking", { p });
+    await notifyOwner("New lead: " + p.service, (p.notes || "Wants a free estimate.").slice(0, 200) + " Tap to call them.");
+    return ok(r);
   } catch (e) { return fail(e); }
 }
