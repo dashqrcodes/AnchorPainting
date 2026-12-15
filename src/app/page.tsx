@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { listProjects } from "@/lib/projects";
 import { photoUrl } from "@/lib/photos";
@@ -56,6 +57,19 @@ export default function Home() {
 
 
       <AiPreview />
+
+      <section className="px-4 pt-8">
+        <h2 className="headline pb-3 text-[26px]">Recent project</h2>
+        <Link href="/rialto" className="grid grid-cols-[112px_1fr] items-center gap-4 rounded-[14px] border border-hairline bg-field p-2 pr-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/concept/apt1-green.webp" alt="" width={112} height={140} loading="lazy" className="aspect-[4/5] w-28 rounded-[10px] object-cover" />
+          <span>
+            <span className="block font-serif text-[22px] leading-tight">Rialto apartment complex</span>
+            <span className="block pt-1 text-[15px] text-ink-2">Exterior repaint · 2 color options</span>
+            <span className="block pt-2 text-[15px] font-semibold text-navy">See before &amp; after →</span>
+          </span>
+        </Link>
+      </section>
 
 
       <div className="pt-6 pb-8" aria-hidden>
