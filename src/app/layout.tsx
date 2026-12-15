@@ -66,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-on-light.webp" alt="" width={720} height={237} className="mx-auto mb-3 h-8 w-auto opacity-80" />
             <p>Serving the {SITE.area} · {SITE.phoneDisplay}</p>
+            <p className="mt-2"><Link href="/pay" className="underline">Pay your invoice</Link></p>
             <p className="mt-3">© {SITE.name}</p>
             <p className="mt-1 text-[12px]">AI previews powered by OpenAI</p>
           </footer>
