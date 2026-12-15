@@ -104,6 +104,7 @@ export default function Home() {
         <ul className="mt-3 grid gap-2 text-[17px]">
           {SITE.badges.map((b) => <li key={b} className="flex items-center gap-3"><span className="text-brush">✓</span>{b}</li>)}
           <li className="flex items-center gap-3"><span className="text-brush">✓</span>The owner on every job</li>
+          <li className="flex items-center gap-3"><span className="text-brush">✓</span>Financing available</li>
         </ul>
         <p className="mt-6 font-serif text-[22px] leading-snug">&ldquo;We don&apos;t just paint walls — we take pride in every brushstroke.&rdquo;</p>
       </section>

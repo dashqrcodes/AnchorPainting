@@ -58,6 +58,12 @@ export function AiPreview() {
               <p className="headline text-[32px]">${quote.low.toLocaleString()} – ${quote.high.toLocaleString()}</p>
               <p className="pt-1 text-[15px] text-ink-2">{quote.summary} · {quote.kind} · ~{quote.area_sqft.toLocaleString()} sq ft · {quote.condition} condition</p>
               <p className="pt-2 text-[13px] text-ink-2">AI estimate from one photo, based on typical Los Angeles rates. Your exact price comes from Chavo&apos;s free estimate.</p>
+              <p className="pt-3 text-[15px]">
+                <span className="font-semibold">💳 Financing available.</span>{" "}
+                {process.env.NEXT_PUBLIC_FINANCING_URL
+                  ? <a href={process.env.NEXT_PUBLIC_FINANCING_URL} target="_blank" rel="noreferrer" className="underline">Check your monthly options</a>
+                  : <span className="text-ink-2">Ask Chavo about monthly payments.</span>}
+              </p>
               <LeadBox quote={quote} />
             </div>
           )}
