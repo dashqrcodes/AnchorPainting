@@ -10,7 +10,7 @@ const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} | House Painters in Los Angeles — Free Estimates`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name} | House Painters in Southern California — Free Estimates`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: SITE.name, locale: "en_US", url: "/", images: [{ url: "/team/sanding-wall.webp" }] },
