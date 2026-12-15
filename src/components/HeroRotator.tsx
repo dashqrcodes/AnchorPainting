@@ -5,7 +5,7 @@ type Slide = { src: string; alt: string; caption: string; badge?: string };
 
 /** Edge-to-edge 4:5 crossfade (dashmemories hub pattern): first slide holds 5s, then 3s each.
  *  Advances only after the next image has loaded; pauses when hidden; no rotation under reduced motion. */
-export function HeroRotator({ slides, interval = 3000, firstHold = 5000, note, priority = true }: { slides: Slide[]; interval?: number; firstHold?: number; note?: string; priority?: boolean }) {
+export function HeroRotator({ slides, interval = 3000, firstHold = 5000, note, priority = true, beforeMs = 1500 }: { slides: Slide[]; interval?: number; firstHold?: number; note?: string; priority?: boolean; beforeMs?: number }) {
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -24,9 +24,9 @@ export function HeroRotator({ slides, interval = 3000, firstHold = 5000, note, p
       }
       setPrev(i);
       setI(next);
-    }, i === 0 && prev === null ? firstHold : interval);
+    }, slides[i]?.badge === "BEFORE" ? beforeMs : i === 0 && prev === null ? firstHold : interval);
     return () => clearTimeout(t);
-  }, [i, prev, paused, slides.length, interval, firstHold, tick]);
+  }, [i, prev, paused, slides, interval, firstHold, beforeMs, tick]);
 
   return (
     <div>

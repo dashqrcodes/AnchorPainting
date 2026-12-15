@@ -15,11 +15,13 @@ export function BeforeAfterCycle({
 
   useEffect(() => {
     if (paused || hover) return;
-    const t = setInterval(() => {
+    // Before holds 1.5s, after holds `interval` (2.5s).
+    const t = setTimeout(() => {
       if (document.visibilityState === "visible") setShowAfter((v) => !v);
-    }, interval);
-    return () => clearInterval(t);
-  }, [paused, hover, interval]);
+      else setShowAfter((v) => v);
+    }, showAfter ? interval : 1500);
+    return () => clearTimeout(t);
+  }, [paused, hover, interval, showAfter]);
 
   const img = "absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out motion-reduce:duration-200";
   return (
