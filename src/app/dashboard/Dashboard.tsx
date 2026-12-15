@@ -86,7 +86,7 @@ function Calculator() {
         <span className="text-[15px] text-ink-2">Quote</span>
         <span className="headline text-[36px]">{money(price)}</span>
       </div>
-      <p className="text-right text-[13px] text-ink-2">{area ? `${money(price / area)}/sq ft · profit ${money(price - cost)}` : ""}</p>
+      <p className="text-right text-[13px] text-ink-2">{area ? `$${(price / area).toFixed(2)}/sq ft · profit ${money(price - cost)}` : ""}</p>
     </section>
   );
 }
