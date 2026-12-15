@@ -25,7 +25,7 @@ export default function Rialto() {
       <section className="px-4 pt-8">
         <h2 className="headline text-[26px]">The scope</h2>
         <ul className="mt-3 grid gap-2 text-[17px]">
-          {["Stucco walls: deep charcoal gray", "Window frames, fascia and trim: crisp white", "Decks, railings, beams and posts: espresso brown stain", "Prep: wash, patch, prime raw wood"].map((x) => (
+          {["Stucco walls: crisp coastal white", "Window frames, fascia and trim: crisp white", "Decks, railings, posts and doors: deep navy", "Prep: wash, patch, prime raw wood"].map((x) => (
             <li key={x} className="flex gap-3"><span className="text-brush">✓</span>{x}</li>
           ))}
         </ul>
