@@ -4,12 +4,12 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://anchorpainting.net",
   phoneDisplay: "(310) 363-2956",
   phoneE164: "+13103632956",
-  area: "Greater Los Angeles Area",
+  area: "Greater Southern California Area",
   city: "Los Angeles",
   region: "CA",
   tagline: "Color Your World Right",
   description:
-    "Professional interior, exterior, and commercial painting in the Greater Los Angeles area. Licensed & insured, free estimates, satisfaction guaranteed. Call (310) 363-2956.",
+    "Professional interior, exterior, and commercial painting across Greater Southern California. Licensed & insured, free estimates, satisfaction guaranteed. Call (310) 363-2956.",
   badges: ["Licensed & Insured", "Free Estimates", "Satisfaction Guaranteed"],
 } as const;
 
