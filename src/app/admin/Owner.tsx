@@ -57,6 +57,7 @@ export function Owner({ supabaseUrl, anonKey }: { supabaseUrl: string; anonKey: 
           </ul>
         )}
       </section>
+      <a href="/admin/openai-guide" className="flex min-h-14 items-center justify-center rounded-[14px] border border-[#d2d2d7] bg-field text-[17px] font-semibold">⚙️ Set up your AI account (10 min)</a>
       <button onClick={async () => { await postJSON("/api/admin/logout", {}); setAuthed(false); }} className="text-[15px] text-ink-2 underline">Log out</button>
     </div>
   );
