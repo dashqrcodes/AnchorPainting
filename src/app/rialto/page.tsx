@@ -13,7 +13,8 @@ const SLIDES = [
   ["apt3", "Side elevation, stucco and windows"],
 ].flatMap(([k, t]) => [
   { src: `/concept/${k}-before.webp`, alt: `Before: ${t}`, caption: `${t} · before`, badge: "BEFORE" },
-  { src: `/concept/${k}-after.webp`, alt: `After: ${t}`, caption: `${t} · after (AI concept)`, badge: "AFTER" },
+  { src: `/concept/${k}-after.webp`, alt: `After, beach colors: ${t}`, caption: `${t} · after: coastal white & navy (AI concept)`, badge: "AFTER" },
+  { src: `/concept/${k}-green.webp`, alt: `After, sage and brown: ${t}`, caption: `${t} · after: sage green & brown (AI concept)`, badge: "AFTER" },
 ]);
 
 export default function Rialto() {
@@ -25,7 +26,7 @@ export default function Rialto() {
       <section className="px-4 pt-8">
         <h2 className="headline text-[26px]">The scope</h2>
         <ul className="mt-3 grid gap-2 text-[17px]">
-          {["Stucco walls: crisp coastal white", "Window frames, fascia and trim: crisp white", "Decks, railings, posts and doors: deep navy", "Prep: wash, patch, prime raw wood"].map((x) => (
+          {["Option 1: coastal white stucco, white trim, navy decks and doors", "Option 2: soft sage green stucco, warm brown trim, decks and doors", "Prep: wash, patch, prime raw wood"].map((x) => (
             <li key={x} className="flex gap-3"><span className="text-brush">✓</span>{x}</li>
           ))}
         </ul>
